@@ -1,42 +1,91 @@
+
 {% extends "base.html" %}
 
-{% block title %}My Dashboard | PyLab{% endblock %}
+{% block title %}Student Dashboard | PyLab{% endblock %}
 
 {% block content %}
 
 <section class="page-heading">
-    <div class="eyebrow">STUDENT WORKSPACE</div>
+    <div class="eyebrow">MY LEARNING SPACE</div>
+
     <h1>Welcome back, {{ user.username }}!</h1>
+
     <p class="muted">
-        Explore your available Python and data science courses.
+        Continue learning and track your progress.
     </p>
 </section>
 
-<h2>Available Courses</h2>
+<section class="dashboard-courses">
+    <h2>My Learning Progress</h2>
 
-<div class="course-grid">
-    {% for course in courses %}
+    <div class="course-grid">
+        {% for course in courses %}
+
         <article class="course-card">
+
             <div class="course-icon">PY</div>
 
             <h3>{{ course.title }}</h3>
 
             <p class="muted">
-                {{ course.description|truncatewords:25 }}
+                {{ course.description|truncatewords:20 }}
             </p>
 
-            <div class="course-footer">
-                <span>
-                    {{ course.lessons.count }} lessons
-                </span>
-                <span class="course-tag">Available</span>
+            <!-- COURSE PROGRESS -->
+            <div class="dashboard-progress">
+
+                <div class="dashboard-progress-header">
+                    <span>Course Progress</span>
+                    <strong>
+                        {{ course.progress_percentage }}%
+                    </strong>
+                </div>
+
+                <div class="progress-track"
+                     role="progressbar"
+                     aria-label="{{ course.title }} progress"
+                     aria-valuenow="{{ course.progress_percentage }}"
+                     aria-valuemin="0"
+                     aria-valuemax="100">
+
+                    <div
+                        class="progress-fill"
+                        style="width: {{ course.progress_percentage }}%;">
+                    </div>
+
+                </div>
+
+                <p class="progress-details">
+                    {{ course.completed_count }} of
+                    {{ course.total_lessons }} lessons completed
+                </p>
+
             </div>
+
+            <a
+                href="{% url 'course_detail' course.id %}"
+                class="btn btn-primary full">
+
+                {% if course.progress_percentage == 100 and course.total_lessons > 0 %}
+                    Review Course
+                {% elif course.completed_count > 0 %}
+                    Continue Learning
+                {% else %}
+                    Start Learning
+                {% endif %}
+
+            </a>
+
         </article>
-    {% empty %}
+
+        {% empty %}
+
         <div class="empty-state">
-            No courses have been published yet.
+            No courses are available yet.
         </div>
-    {% endfor %}
-</div>
+
+        {% endfor %}
+    </div>
+</section>
 
 {% endblock %}

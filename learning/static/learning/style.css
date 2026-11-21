@@ -641,3 +641,51 @@ th {
     color: var(--muted);
     font-size: 13px;
 }
+
+
+/* Student Dashboard Progress */
+
+.dashboard-courses {
+    margin-top: 2rem;
+}
+
+.dashboard-courses > h2 {
+    margin-bottom: 1.5rem;
+}
+
+.dashboard-progress {
+    margin: 1.5rem 0;
+}
+
+.dashboard-progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+    font-size: 0.875rem;
+}
+
+.dashboard-progress-header span {
+    color: var(--muted);
+}
+
+.dashboard-progress-header strong {
+    color: var(--primary);
+    font-size: 1.125rem;
+}
+
+.progress-details {
+    margin: 0.75rem 0 0;
+    color: var(--muted);
+    font-size: 0.8125rem;
+}
+
+.dashboard-courses .course-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.dashboard-courses .course-card > .btn {
+    margin-top: auto;
+}

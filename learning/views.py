@@ -1,7 +1,6 @@
 from django.http import HttpResponse
 from django.shortcuts import render
 
-from django.contrib.auth.decorators import login_required
 
 from django.urls import reverse
 from django.utils.html import escape
@@ -25,12 +24,37 @@ def home(request):
     })
 
 @login_required
-def student_dashboard(request):
-    courses = Course.objects.all().order_by("id")
 
-    return render(request, "learning/student_dashboard.html", {
-        "courses": courses
-    })
+@login_required
+def student_dashboard(request):
+    courses = list(
+        Course.objects.all().order_by("id")
+    )
+
+    for course in courses:
+        total = course.lessons.count()
+
+        completed = LessonProgress.objects.filter(
+            student=request.user,
+            lesson__course=course
+        ).count()
+
+        course.total_lessons = total
+        course.completed_count = completed
+
+        if total > 0:
+            course.progress_percentage = round(
+                (completed / total) * 100
+            )
+        else:
+            course.progress_percentage = 0
+
+    return render(
+        request,
+        "learning/student_dashboard.html",
+        {
+            "courses": courses
+        })
 
 
 @login_required
