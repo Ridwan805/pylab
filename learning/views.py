@@ -17,7 +17,7 @@ from django.shortcuts import get_object_or_404
 
 # Create your views here.
 def home(request):
-    courses = Course.objects.all().order_by("-created_at")[:3]
+    courses = Course.objects.all().order_by("-created_at")[:2]
 
     return render(request, "learning/home.html", {
         "courses": courses
