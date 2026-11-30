@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load lesson_tags %}
 
 {% block title %}
     {{ lesson.title }} | PyLab
@@ -19,7 +20,7 @@
 </section>
 
 <article class="lesson-content">
-    {{ lesson.content|linebreaks }}
+    {{ lesson.content|lesson_markdown }}
 </article>
 
 <section class="completion-section">

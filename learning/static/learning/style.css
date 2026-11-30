@@ -689,3 +689,89 @@ th {
 .dashboard-courses .course-card > .btn {
     margin-top: auto;
 }
+
+
+/* PyLab lesson typography */
+
+.lesson-content {
+    max-width: 56rem;
+    margin: 2rem auto;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 1.25rem;
+    line-height: 1.8;
+    color: var(--text);
+}
+
+.lesson-content h1,
+.lesson-content h2,
+.lesson-content h3 {
+    color: var(--text);
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+}
+
+.lesson-content h1 {
+    font-size: 2rem;
+    margin: 0 0 1.5rem;
+}
+
+.lesson-content h2 {
+    font-size: 1.5rem;
+    margin: 2.5rem 0 1rem;
+}
+
+.lesson-content h3 {
+    font-size: 1.2rem;
+    margin: 2rem 0 0.75rem;
+}
+
+.lesson-content p {
+    margin: 0 0 1.25rem;
+    color: #475569;
+}
+
+.lesson-content ul,
+.lesson-content ol {
+    padding-left: 1.5rem;
+    margin: 1rem 0 1.5rem;
+}
+
+.lesson-content li {
+    margin-bottom: 0.5rem;
+}
+
+.lesson-content pre {
+    background: #17253d;
+    color: #e1eaff;
+    padding: 1.5rem;
+    border-radius: 0.875rem;
+    overflow-x: auto;
+    margin: 1.5rem 0;
+    line-height: 1.7;
+}
+
+.lesson-content pre code {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+    white-space: pre;
+}
+
+.lesson-content :not(pre) > code {
+    background: #edf2ff;
+    color: #3459d1;
+    padding: 0.2rem 0.4rem;
+    border-radius: 0.3rem;
+    font-size: 0.9em;
+}
+
+.lesson-content blockquote {
+    margin: 1.5rem 0;
+    padding: 0.75rem 1.25rem;
+    border-left: 0.25rem solid var(--primary);
+    background: #f5f7ff;
+    color: #475569;
+    border-radius: 0 0.5rem 0.5rem 0;
+}
