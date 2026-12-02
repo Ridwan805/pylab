@@ -19,9 +19,14 @@ class Lesson(models.Model):
     title = models.CharField(max_length=200)
     content = models.TextField()
     order = models.PositiveIntegerField(default=1)
+    starter_code = models.TextField(
+        blank=True,
+        default=""
+    )   
 
     def __str__(self):
         return self.title
+    
 
 from django.conf import settings
 

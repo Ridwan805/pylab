@@ -841,3 +841,28 @@ th {
         padding: 1rem;
     }
 }
+
+
+/* Python Playground Buttons */
+
+#run-python,
+#reset-python,
+#stop-python {
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+#run-python:disabled,
+#stop-python:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#stop-python:not(:disabled) {
+    border-color: #dc6464;
+    color: #bb3939;
+}
+
+#stop-python:not(:disabled):hover {
+    background: #fff1f1;
+}
