@@ -775,3 +775,69 @@ th {
     color: #475569;
     border-radius: 0 0.5rem 0.5rem 0;
 }
+
+
+/* Python Playground */
+
+.python-playground {
+    max-width: 56rem;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 1.25rem;
+}
+
+.python-playground h2 {
+    margin: 0 0 0.5rem;
+}
+
+.playground-editor {
+    margin: 1.5rem 0 1rem;
+    background: #17253d;
+    border-radius: 0.875rem;
+    overflow: hidden;
+}
+
+.playground-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    background: #243650;
+    color: #c2cee1;
+    font-size: 0.8rem;
+}
+
+#python-code {
+    display: block;
+    width: 100%;
+    min-height: 12rem;
+    padding: 1.25rem;
+    background: transparent;
+    color: #e1eaff;
+    border: none;
+    outline: none;
+    resize: vertical;
+    font-family: Consolas, monospace;
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+.playground-output {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: #f1f5fb;
+    border-radius: 0.75rem;
+}
+
+.playground-output pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin-bottom: 0;
+}
+
+@media (max-width: 650px) {
+    .python-playground {
+        padding: 1rem;
+    }
+}

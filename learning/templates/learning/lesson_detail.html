@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 {% load lesson_tags %}
 
 {% block title %}
@@ -22,6 +23,41 @@
 <article class="lesson-content">
     {{ lesson.content|lesson_markdown }}
 </article>
+
+
+<!-- PYTHON PLAYGROUND -->
+<section class="python-playground">
+
+    <h2>Try Python Yourself</h2>
+
+    <p class="muted">
+        Modify the Python code and experiment.
+    </p>
+
+    <div class="playground-editor">
+        <div class="playground-header">
+            <span>main.py</span>
+            <span>Python</span>
+        </div>
+
+        <textarea id="python-code" spellcheck="false">print("Hello from PyLab!")</textarea>
+    </div>
+
+    <button
+        type="button"
+        id="run-python"
+        class="btn btn-primary"
+    >
+        Run Code
+    </button>
+
+    <div class="playground-output">
+        <strong>Output</strong>
+        <pre id="python-output">Python execution is not connected yet.</pre>
+    </div>
+
+</section>
+
 
 <section class="completion-section">
 
@@ -47,5 +83,43 @@
     {% endif %}
 
 </section>
+
+<script>
+    const runButton = document.getElementById("run-python");
+    const codeEditor = document.getElementById("python-code");
+    const outputPanel = document.getElementById("python-output");
+
+    const worker = new Worker(
+        "{% static 'learning/python-worker.js' %}",
+        { type: "module" }
+    );
+
+    runButton.addEventListener("click", () => {
+        runButton.disabled = true;
+        runButton.textContent = "Running...";
+
+        outputPanel.textContent = "Loading Python / executing code...";
+
+        worker.postMessage({
+            code: codeEditor.value
+        });
+    });
+
+    worker.onmessage = (event) => {
+        outputPanel.textContent = event.data.output;
+
+        runButton.disabled = false;
+        runButton.textContent = "Run Code";
+    };
+
+    worker.onerror = () => {
+        outputPanel.textContent =
+            "Could not load the Python runtime. Check your internet connection and browser console.";
+
+        runButton.disabled = false;
+        runButton.textContent = "Run Code";
+    };
+</script>
+
 
 {% endblock %}
